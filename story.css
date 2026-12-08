@@ -1,0 +1,95 @@
+/* ==================== STORY PAGE SPECIFIC STYLES ==================== */
+
+/* Confined Beep / Pulse Ring Inside the Origin Capsule */
+.origin-capsule {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes capsuleBeep {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.capsule-beep-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--crimson);
+  animation: capsuleBeep 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Interactive Timeline Chapter Cards (Uniform Initial State & Hover Enlargement) */
+.timeline-card {
+  background-color: var(--cream-card);
+  border: 1px solid rgba(198, 147, 32, 0.45);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.timeline-card:hover,
+.timeline-card.active-chapter {
+  border-color: var(--crimson);
+  transform: translateX(6px) scale(1.012);
+  box-shadow: 0 14px 30px -10px rgba(168, 28, 36, 0.16);
+}
+
+/* Final "Join Us" Timeline Card & Proportional Button Enlargement */
+.timeline-join-card {
+  background-color: var(--cream-card);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.timeline-join-card:hover {
+  border-color: var(--crimson);
+  transform: translateX(6px) scale(1.012);
+  box-shadow: 0 14px 30px -10px rgba(168, 28, 36, 0.16);
+}
+
+.timeline-join-card .join-cta-btn {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.timeline-join-card:hover .join-cta-btn {
+  transform: scale(1.045);
+}
+
+/* Timeline Bullet Node Hover & Active Animation */
+.timeline-node {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.timeline-entry:hover .timeline-node,
+.timeline-entry.active .timeline-node {
+  transform: scale(1.25);
+  background-color: var(--gold);
+}
+
+/* Subtle Ambient Pulse for Founders' Quote Frame */
+@keyframes gentlePulseGold {
+  0%, 100% {
+    box-shadow: 0 16px 38px -12px rgba(168, 28, 36, 0.14);
+  }
+  50% {
+    box-shadow: 0 20px 44px -10px rgba(198, 147, 32, 0.28);
+  }
+}
+
+.quote-frame {
+  animation: gentlePulseGold 5s ease-in-out infinite;
+}

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitti & Mist | Artisanal Café & Sourdough Bakehouse</title>
+  
+  <!-- Google Fonts: Fraunces & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN & Shared Custom Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header id="main-navbar" class="sticky top-0 z-40 navbar-glass">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-full bg-[#A81C24] text-[#FBF7F0] flex items-center justify-center font-serif font-bold text-xl border-2 border-[#C69320] transition-transform duration-300 group-hover:rotate-12">
+          M
+        </span>
+        <span class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-[#1E1412] whitespace-nowrap">
+          Mitti <span class="text-[#C69320] italic">&amp;</span> Mist
+        </span>
+      </a>
+
+      <!-- Desktop Gold Navigation Headings -->
+      <nav class="hidden md:flex items-center gap-9 text-sm">
+        <a href="index.html" class="nav-gold-link active">Home</a>
+        <a href="story.html" class="nav-gold-link">Our Story</a>
+        <a href="menu.html" class="nav-gold-link">Full Menu</a>
+        <a href="visit.html" class="nav-gold-link">Visit Us</a>
+      </nav>
+
+      <!-- Action Button + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+      <a href="visit.html#reserve-section" class="btn-crimson-shimmer text-xs sm:text-sm font-semibold px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full inline-flex items-center whitespace-nowrap">
+          <span class="sm:hidden">Reserve</span>
+          <span class="hidden sm:inline">Reserve a Table</span>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl border border-[#C69320] text-[#1E1412] hover:bg-[#F2ECE1]" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-[#FBF7F0] border-b border-[#C69320]/50 px-6 py-4 space-y-3">
+      <a href="index.html" class="block py-1.5 text-sm font-bold text-[#A81C24]">Home</a>
+      <a href="story.html" class="block py-1.5 text-sm font-semibold text-[#9B6F10] hover:text-[#A81C24]">Our Story</a>
+      <a href="menu.html" class="block py-1.5 text-sm font-semibold text-[#9B6F10] hover:text-[#A81C24]">Full Menu</a>
+      <a href="visit.html" class="block py-1.5 text-sm font-semibold text-[#9B6F10] hover:text-[#A81C24]">Visit Us</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. GRAND PENDULUM CLOCK HERO HEADING PORTION ==================== -->
+  <section class="relative pt-12 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#F2ECE1]/70 to-[#FBF7F0] border-b border-[#C69320]/35 overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] rounded-full border border-[#C69320]/20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 flex flex-col items-center">
+      
+      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#9B6F10] mb-8 text-center">
+        Est. 2024 • Heritage Lane, Bardhaman • Kolkata Standard Time (IST)
+      </p>
+
+      <!-- Main Horizontal Arrangement: "Mitti" — [Grand Pendulum Clock] — "Mist" -->
+      <div class="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 lg:gap-16">
+        
+        <!-- Left Wordmark: "Mitti" -->
+        <div class="text-center md:text-right md:flex-1">
+          <h2 class="font-serif text-6xl sm:text-7xl lg:text-[6.25rem] font-bold tracking-tight text-[#1E1412] leading-none select-none">
+            Mitti
+          </h2>
+          <p class="text-xs uppercase tracking-[0.22em] text-[#A81C24] font-semibold mt-2">
+            Hand-Thrown Terracotta
+          </p>
+        </div>
+
+        <!-- Centerpiece: Grand Arch Pendulum Clock -->
+        <div class="relative flex flex-col items-center shrink-0 group">
+          <!-- Finial Crown Ornament -->
+          <div class="w-6 h-6 rounded-full bg-[#C69320] border-2 border-[#FFFDF9] shadow-md -mb-3 z-20 flex items-center justify-center">
+            <span class="w-2 h-2 rounded-full bg-[#A81C24]"></span>
+          </div>
+
+          <!-- Clock Arch Body -->
+          <div class="clock-case-arch px-6 pt-6 pb-5 flex flex-col items-center relative">
+            
+            <!-- Round Analog Clock Face -->
+            <div id="ist-clock-dial" class="clock-dial" title="Live Kolkata IST Time">
+              <span class="absolute top-2.5 left-1/2 -translate-x-1/2 font-serif font-bold text-sm text-[#1E1412]">12</span>
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 font-serif font-bold text-sm text-[#1E1412]">3</span>
+              <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 font-serif font-bold text-sm text-[#1E1412]">6</span>
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-serif font-bold text-sm text-[#1E1412]">9</span>
+
+              <span class="absolute top-5 right-9 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute top-10 right-5 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute bottom-10 right-5 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute bottom-5 right-9 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute bottom-5 left-9 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute bottom-10 left-5 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute top-10 left-5 text-[10px] text-[#9B6F10] font-bold">•</span>
+              <span class="absolute top-5 left-9 text-[10px] text-[#9B6F10] font-bold">•</span>
+
+              <!-- Clock Hands -->
+              <div id="hour-hand" class="clock-hand hand-hour"></div>
+              <div id="minute-hand" class="clock-hand hand-minute"></div>
+              <div id="second-hand" class="clock-hand hand-second"></div>
+
+              <!-- Red Center Medallion with Golden "&" -->
+              <div class="clock-ampersand">
+                <span class="font-serif italic font-bold text-2xl text-[#E8C97A] leading-none">&amp;</span>
+              </div>
+            </div>
+
+            <!-- Gold Divider Bar -->
+            <div class="w-40 h-0.5 bg-gradient-to-r from-transparent via-[#C69320] to-transparent my-3.5"></div>
+
+            <!-- Pendulum Chamber with Prominent OPEN / CLOSED on Oscillating Ball -->
+            <div class="pendulum-chamber">
+              <div id="pendulum-arm" class="pendulum-arm">
+                <div id="pendulum-bob" class="pendulum-bob" title="Click to preview Open/Closed state">
+                  <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-600 mb-0.5"></span>
+                  <span id="status-text" class="text-[12px] font-extrabold tracking-[0.14em] uppercase text-[#1E1412] leading-none">
+                    OPEN
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Live IST Digital Readout & Hours Note -->
+          <div class="mt-4 text-center space-y-1">
+            <p id="ist-digital-readout" class="text-xs font-semibold text-[#1E1412] tracking-wider">
+              Kolkata Time: --:--:-- IST
+            </p>
+            <p id="cafe-hours-subtext" class="text-[11px] text-[#9B6F10] font-medium">
+              Checking café hours...
+            </p>
+            <button id="toggle-demo-status" class="text-[10px] uppercase tracking-widest text-[#1E1412]/50 hover:text-[#A81C24] underline underline-offset-4 pt-1 cursor-pointer transition-colors">
+              Preview Closed / Live State
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Wordmark: "Mist" -->
+        <div class="text-center md:text-left md:flex-1">
+          <h2 class="font-serif text-6xl sm:text-7xl lg:text-[6.25rem] font-bold tracking-tight text-[#1E1412] leading-none select-none">
+            Mist
+          </h2>
+          <p class="text-xs uppercase tracking-[0.22em] text-[#A81C24] font-semibold mt-2">
+            High-Elevation Darjeeling
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EDITORIAL HERO ("SLOW-BREWED...") ==================== -->
+  <section class="relative overflow-hidden py-14 lg:py-24">
+    <div class="absolute -top-28 -right-28 w-[28rem] h-[28rem] rounded-full border border-[#C69320]/25 pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-32 w-72 h-72 rounded-full border border-[#A81C24]/15 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Editorial Copy (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6 reveal visible">
+        <div class="home-capsule inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-[#FFFDF9] border border-[#C69320] text-xs font-semibold tracking-widest uppercase text-[#9B6F10] shadow-xs">
+          <span class="relative flex items-center justify-center w-6 h-6 shrink-0">
+            <span class="home-beep-ring"></span>
+            <span class="relative w-6 h-6 rounded-full bg-[#A81C24] text-[#FBF7F0] flex items-center justify-center font-serif font-bold text-xs border border-[#C69320]">
+              M
+            </span>
+          </span>
+          <span>Small-Batch Café &amp; Sourdough Bakehouse</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.35rem] font-bold leading-[1.06] text-[#1E1412]">
+          Slow-brewed heritage, <span class="text-[#A81C24] italic font-medium">baked fresh</span> every morning<span class="text-[#C69320]">.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#1E1412]/75 max-w-xl leading-relaxed font-normal">
+          An unhurried neighborhood sanctuary celebrating single-estate Darjeeling teas, fragrant cardamom buns, and warm hospitality served in hand-thrown terracotta clay.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#tasting-showcase" class="btn-crimson-shimmer font-semibold px-8 py-3.5 rounded-full inline-flex items-center gap-2">
+            <span>Signature Tastings</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="story.html" class="btn-gold-outline font-semibold px-8 py-3.5 rounded-full">
+            Read Our Story
+          </a>
+        </div>
+
+        <div class="pt-7 border-t border-[#C69320]/35 grid grid-cols-3 gap-6 max-w-lg">
+          <div>
+            <p class="font-serif text-3xl font-bold text-[#A81C24]"><span class="counter" data-target="100">0</span>%</p>
+            <p class="text-xs text-[#1E1412]/70 font-medium mt-0.5">Single-Estate Leaves</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl font-bold text-[#A81C24]"><span class="counter" data-target="24">0</span>-Hr</p>
+            <p class="text-xs text-[#1E1412]/70 font-medium mt-0.5">Wild-Yeast Sourdough</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl font-bold text-[#A81C24]"><span class="counter" data-target="12">0</span>+</p>
+            <p class="text-xs text-[#1E1412]/70 font-medium mt-0.5">Krishnanagar Artisans</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive 3D Tilt Arch Card (5 Cols) -->
+      <div class="lg:col-span-5 relative flex justify-center reveal reveal-delay-2 visible">
+        <div class="relative w-full max-w-md hero-arch-wrapper" id="tilt-wrapper">
+          <div class="arch-gold-offset"></div>
+
+          <!-- Rotating Circular Gold Seal -->
+          <div class="absolute -top-6 -right-2 sm:-right-6 z-20 w-24 h-24 rounded-full bg-[#FBF7F0] border-2 border-[#C69320] shadow-lg flex items-center justify-center p-1.5">
+            <svg viewBox="0 0 100 100" class="w-full h-full rotating-seal">
+              <defs>
+                <path id="sealPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+              </defs>
+              <text fill="#9B6F10" font-size="10.2" font-weight="700" letter-spacing="2.4">
+                <textPath href="#sealPath">HAND-THROWN CLAY • FRESH BAKES •</textPath>
+              </text>
+            </svg>
+            <span class="absolute text-[#A81C24] font-serif font-bold text-lg">✦</span>
+          </div>
+
+          <div id="hero-tilt-card" class="relative hero-arch overflow-hidden shadow-2xl bg-[#1E1412] aspect-[4/5]">
+            <img 
+              src="./index hero img.avif"
+              alt="Freshly brewed tea poured into traditional clay cups alongside sourdough" 
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1E1412]/55 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+
+          <div class="float-badge absolute -bottom-5 -left-2 sm:-left-6 z-20 bg-[#A81C24] text-[#FBF7F0] px-5 py-3.5 rounded-2xl border-2 border-[#C69320] shadow-xl">
+            <p class="text-[11px] uppercase tracking-widest text-[#E8C97A] font-semibold">Daily Hours</p>
+            <p class="font-serif text-lg font-bold">8:00 AM – 9:30 PM</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. SEAMLESS MARQUEE RIBBON ==================== -->
+  <div class="marquee-wrapper bg-[#1E1412] text-[#FBF7F0] border-y-2 border-[#C69320] py-3.5 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-medium tracking-widest uppercase">
+      <span>✦ First-Flush Darjeeling Harvest</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Sourdough Loaves Out at 8:00 AM</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Handcrafted Krishnanagar Terracotta</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ 100% Eggless Artisanal Viennoiserie</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Quiet Study Booths & Free Wi-Fi</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ First-Flush Darjeeling Harvest</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Sourdough Loaves Out at 8:00 AM</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Handcrafted Krishnanagar Terracotta</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ 100% Eggless Artisanal Viennoiserie</span>
+      <span class="text-[#C69320]">•</span>
+      <span>✦ Quiet Study Booths & Free Wi-Fi</span>
+      <span class="text-[#C69320]">•</span>
+    </div>
+  </div>
+
+ <!-- ==================== 5. BRAND STORY ("CRAFT, CRUMB & CLAY") ==================== -->
+  <section id="story" class="py-24 bg-[#F2ECE1]/70 border-b border-[#C69320]/35">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#A81C24]">Our Philosophy</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-[#1E1412]">
+          Craft, Crumb <span class="italic text-[#A81C24]">&</span> Clay<span class="text-[#C69320]">.</span>
+        </h2>
+        <div class="w-16 h-0.5 bg-[#C69320] mx-auto"></div>
+        <p class="text-[#1E1412]/75 text-sm sm:text-base pt-2">
+          Founded by two design graduates with a love for unhurried mornings, Mitti & Mist pairs time-honored Bengal pottery with slow-fermented baking.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="pillar-card reveal reveal-delay-1">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#1E1412] mb-2">Single-Estate Leaves</h3>
+          <p class="text-sm text-[#1E1412]/75 leading-relaxed">
+            Sourced directly from high-elevation gardens in Darjeeling and Dooars—never blended, never rushed, and steeped to exact temperature.
+          </p>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-2">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#1E1412] mb-2">24-Hour Sourdough</h3>
+          <p class="text-sm text-[#1E1412]/75 leading-relaxed">
+            Our loaves and laminated pastries undergo a slow 24-hour cold fermentation using natural wild yeast for a crisp, golden crust.
+          </p>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-3">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#1E1412] mb-2">Hand-Thrown Clay</h3>
+          <p class="text-sm text-[#1E1412]/75 leading-relaxed">
+            Every cup and plate is custom-crafted by third-generation potters in Krishnanagar, bringing subtle mineral warmth to every sip.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ==================== 6. SPLIT EDITORIAL TASTING CAROUSEL ==================== -->
+  <section id="tasting-showcase" class="py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#A81C24]">House Specialties</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-[#1E1412] mt-1">
+            The Tasting Flight<span class="text-[#C69320]">.</span>
+          </h2>
+          <p class="text-sm text-[#1E1412]/70 mt-2 max-w-lg">
+            Five signature creations that define our kitchen. Select any dish to inspect its harvest origin, tasting profile, and house pairing.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <span id="carousel-counter" class="font-serif text-lg font-bold text-[#9B6F10] tracking-wider">01 / 05</span>
+          <div class="flex items-center gap-2.5">
+            <button id="prev-slide-btn" class="carousel-arrow" aria-label="Previous Signature Item">←</button>
+            <button id="next-slide-btn" class="carousel-arrow" aria-label="Next Signature Item">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="carousel-container" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+        
+       <div class="lg:col-span-5">
+          <div id="spotlight-card" class="spotlight-fade relative bg-[#FFFDF9] rounded-3xl border-2 border-[#C69320] p-4 shadow-xl">
+            
+            <!-- Top Header Inside Gold Border on White Background -->
+            <div class="px-2 pt-1 pb-3.5 flex items-baseline justify-between gap-2 border-b border-[#C69320]/35 mb-3.5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-[#9B6F10] font-bold">Pairs Best With</p>
+                <p id="spotlight-pair" class="font-serif text-2xl sm:text-[1.65rem] font-bold text-[#A81C24] leading-tight mt-0.5"></p>
+              </div>
+              <span class="text-[#C69320] text-lg shrink-0">✦</span>
+            </div>
+
+            <!-- Image Below with Origin, Dish Name & Price -->
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/4.2] bg-[#F2ECE1]">
+              <img id="spotlight-img" src="" alt="" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E1412]/75 via-transparent to-transparent"></div>
+              
+              <!-- Original Top-Left Origin Tag -->
+              <span id="spotlight-origin" class="absolute top-4 left-4 bg-[#FBF7F0]/95 text-[#1E1412] text-xs font-bold px-3.5 py-1.5 rounded-full border border-[#C69320]"></span>
+              
+              <!-- Bottom Item Name & Price -->
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-[#FBF7F0]">
+                <div>
+                  <p class="text-[11px] uppercase tracking-widest text-[#E8C97A] font-semibold">Featured Selection</p>
+                  <p id="spotlight-name" class="font-serif text-xl sm:text-2xl font-bold leading-snug"></p>
+                </div>
+                <span id="spotlight-price" class="font-serif text-3xl font-bold text-[#E8C97A] shrink-0"></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div id="tasting-list" class="space-y-2.5"></div>
+
+          <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="carousel-dots" class="flex items-center gap-2"></div>
+
+            <a href="menu.html" class="btn-crimson-shimmer inline-flex items-center justify-center gap-2 font-semibold px-7 py-3.5 rounded-full text-sm">
+              <span>Explore Full 12-Item Menu & Brewing Guide</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <!-- ==================== 7. INTERACTIVE MOOD & PAIRING CURATOR ==================== -->
+  <section class="py-20 bg-[#F2ECE1]/80 border-y border-[#C69320]/40">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#A81C24]">Interactive Sommelier Curator</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1E1412]">
+          What’s your café mood today<span class="text-[#C69320]">?</span>
+        </h2>
+        <p class="text-sm text-[#1E1412]/75">
+          Select a vibe below for a curated cup &amp; bake pairing—complete with special menu combo pricing and one-click table pre-booking.
+        </p>
+      </div>
+
+      <!-- 6 Mood Pills + Surprise Me Button -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" id="mood-buttons">
+        <button data-mood="study" class="mood-btn active px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          📚 Deep Study Focus
+        </button>
+        <button data-mood="rain" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          🌧️ Cozy Rainy Afternoon
+        </button>
+        <button data-mood="sweet" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          🥐 Sweet Morning Treat
+        </button>
+        <button data-mood="golden" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          ☀️ Golden-Hour Sparkler
+        </button>
+        <button data-mood="savory" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          🌿 Savory Hearth Lunch
+        </button>
+        <button data-mood="evening" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+          🌹 Velvet Evening Unwind
+        </button>
+        <button id="mood-surprise-btn" type="button" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-[#A81C24] text-[#A81C24] bg-[#FFFDF9] hover:bg-[#FBECEF] transition-colors cursor-pointer">
+          ✨ Surprise Me
+        </button>
+      </div>
+
+      <!-- Curated Result Card -->
+      <div id="mood-result" class="bg-[#FFFDF9] rounded-3xl border-2 border-[#C69320] p-7 sm:p-10 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
+        <div class="md:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mood-badge" class="inline-block px-3 py-1 rounded-full bg-[#FBECEF] text-[#A81C24] border border-[#C69320]/60 text-xs font-bold uppercase tracking-wider">
+              Recommended for Focus
+            </span>
+            <span id="mood-discount-tag" class="inline-block px-3 py-1 rounded-full bg-[#1E1412] text-[#E8C97A] border border-[#C69320] text-[11px] font-bold uppercase tracking-wider">
+              ✦ Special Menu Pairing • Save ₹35
+            </span>
+          </div>
+
+          <h3 id="mood-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#1E1412] leading-snug">
+            Darjeeling First Flush + Roasted Mushroom &amp; Thyme Tartine
+          </h3>
+
+          <p id="mood-desc" class="text-sm text-[#1E1412]/75 leading-relaxed">
+            Gentle L-theanine from high-altitude Kurseong spring tea delivers calm alertness without jitters, paired with savory pan-seared mushrooms and thyme on charred wild-yeast sourdough.
+          </p>
+
+          <p id="mood-seat" class="text-xs font-semibold text-[#9B6F10] pt-1">
+            ✦ Best enjoyed at: Window Reading Booths (Booths #1–4 • 65W Outlets)
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#FBF7F0] rounded-2xl p-6 border border-[#C69320]/45 text-center space-y-3">
+          <div>
+            <p id="mood-price-label" class="text-xs uppercase tracking-widest text-[#1E1412]/60 font-semibold">Special Pairing Price</p>
+            <div class="flex items-baseline justify-center gap-2.5 my-1">
+              <span id="mood-original-price" class="gold-strike-price font-serif text-xl font-bold">₹385</span>
+              <span id="mood-price" class="font-serif text-4xl font-bold text-[#A81C24]">₹350</span>
+            </div>
+            <p id="mood-savings-note" class="text-xs text-[#1E1412]/70">Special pairing price on our Full Menu (₹160 + ₹190 tartine)</p>
+          </div>
+
+          <button id="book-mood-tray-btn" type="button" class="btn-crimson-shimmer w-full text-xs font-bold px-5 py-3 rounded-full cursor-pointer">
+            Pre-Book This Pairing &amp; Table →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer id="visit" class="bg-[#1E1412] text-[#FBF7F0] border-t-4 border-[#C69320]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-[#A81C24] text-[#FBF7F0] flex items-center justify-center font-serif font-bold text-xl border border-[#C69320]">
+            M
+          </span>
+          <span class="font-serif text-3xl font-bold">
+            Mitti <span class="text-[#C69320] italic">&</span> Mist
+          </span>
+        </div>
+
+        <p class="text-[#FBF7F0]/75 max-w-md text-sm leading-relaxed">
+          Whether you are settling in for an afternoon study session or catching up over warm cardamom buns, our doors are open daily.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-sm">
+          <div class="border-l-2 border-[#C69320] pl-4">
+            <p class="text-[#C69320] font-semibold uppercase text-xs tracking-wider mb-1">Location</p>
+            <p class="text-[#FBF7F0]/90">14 Heritage Lane, Golapbag Road<br/>Bardhaman, West Bengal 713104</p>
+          </div>
+          <div class="border-l-2 border-[#A81C24] pl-4">
+            <p class="text-[#C69320] font-semibold uppercase text-xs tracking-wider mb-1">Opening Hours</p>
+            <p class="text-[#FBF7F0]/90">Mon – Fri: 8:00 AM – 9:30 PM<br/>Sat – Sun: 8:30 AM – 10:30 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Column with Interactive Info Modal -->
+      <div class="lg:col-span-5 bg-[#FBF7F0]/5 p-7 rounded-2xl border border-[#C69320]/40 flex flex-col justify-between relative">
+        
+        <!-- Interactive "i" Info Button in Top Right -->
+        <button 
+          type="button" 
+          id="newsletter-info-btn" 
+          aria-label="Newsletter Information"
+          class="absolute top-5 right-5 w-6 h-6 rounded-full border border-[#C69320] bg-[#A81C24] text-[#E8C97A] font-serif font-bold text-xs flex items-center justify-center hover:bg-[#C69320] hover:text-[#1E1412] transition-colors cursor-pointer shadow-md z-10"
+        >
+          i
+        </button>
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C69320]">Seasonal Notes</span>
+          <h3 class="font-serif text-2xl font-bold mt-1">Join the First-Flush Club</h3>
+          <p class="text-xs text-[#FBF7F0]/75 mt-2 leading-relaxed max-w-[85%]">
+            Receive invitations to weekend tea tastings and alerts when fresh seasonal loaves leave the oven.
+          </p>
+        </div>
+
+        <form id="newsletter-form" class="mt-6 space-y-3">
+          <input 
+            type="email" 
+            id="newsletter-email"
+            required 
+            placeholder="Enter your email address" 
+            class="w-full px-4 py-3 rounded-xl bg-[#FBF7F0] text-[#1E1412] text-sm border border-[#C69320] focus:outline-none"
+          />
+          <button type="submit" class="w-full btn-crimson-shimmer font-semibold py-3 rounded-xl text-sm cursor-pointer">
+            Subscribe for Invites
+          </button>
+          <p id="newsletter-msg" class="text-xs text-[#E8C97A] hidden pt-1"></p>
+        </form>
+
+        <!-- Newsletter Benefits Red & Gold Modal -->
+        <div id="newsletter-info-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+          
+          
+          
+          <!-- Modal Backdrop Click Dismissal -->
+          <div id="newsletter-modal-overlay" class="absolute inset-0"></div>
+          
+          <!-- Modal Card -->
+          <div class="relative w-full max-w-md mx-4 bg-[#A81C24] border-2 border-[#C69320] rounded-2xl p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 z-10">
+            <!-- Close Button -->
+            <button 
+              type="button" 
+              id="close-newsletter-info-btn" 
+              class="absolute top-4 right-4 text-[#E8C97A]/70 hover:text-[#E8C97A] text-lg font-bold transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              ✕
+            </button>
+
+            <!-- Header -->
+            <div class="text-center pb-4 border-b border-[#C69320]/40 mb-5">
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8C97A]">Exclusive Dispatch</span>
+              <h4 class="font-serif text-2xl font-bold text-[#FBF7F0] mt-1">
+                The First-Flush Club
+              </h4>
+              <p class="text-xs text-[#E8C97A]/80 mt-1 italic">
+                What you receive as a registered companion:
+              </p>
+            </div>
+
+            <!-- Bullet Points -->
+            <ul class="space-y-4 text-sm text-[#FBF7F0]">
+              <li class="flex items-start gap-3">
+                <span class="text-[#E8C97A] shrink-0 mt-0.5">✦</span>
+                <div>
+                  <strong class="text-[#E8C97A] block font-semibold">Morning Bakehouse Alerts</strong>
+                  <span class="text-xs text-[#FBF7F0]/85">Instant notification when special limited batches (like Sourdough Brioche or Almond Croissants) leave the stone hearth.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E8C97A] shrink-0 mt-0.5">✦</span>
+                <div>
+                  <strong class="text-[#E8C97A] block font-semibold">First-Flush Harvest Releases</strong>
+                  <span class="text-xs text-[#FBF7F0]/85">Early reserve access to micro-lot single-estate spring flushes arriving from Kurseong and Darjeeling.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E8C97A] shrink-0 mt-0.5">✦</span>
+                <div>
+                  <strong class="text-[#E8C97A] block font-semibold">Weekend Cuppings &amp; Tastings</strong>
+                  <span class="text-xs text-[#FBF7F0]/85">Priority invitations to our intimate Saturday tea-sommelier pairings and baking workshops.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E8C97A] shrink-0 mt-0.5">✦</span>
+                <div>
+                  <strong class="text-[#E8C97A] block font-semibold">Community Privileges</strong>
+                  <span class="text-xs text-[#FBF7F0]/85">Seasonal recipes, house sourdough starter advice, and birthday table reservations.</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Bottom Disclaimer -->
+            <div class="mt-6 pt-4 border-t border-[#C69320]/30 text-center">
+              <p class="text-[10px] uppercase tracking-wider text-[#E8C97A]/75">
+                No spam • Zero advertising • Unsubscribe anytime
+              </p>
+              <button 
+                type="button" 
+                id="newsletter-modal-ok-btn" 
+                class="mt-4 px-6 py-2 bg-[#FBF7F0] text-[#A81C24] hover:bg-[#E8C97A] hover:text-[#1E1412] text-xs font-bold uppercase tracking-wider rounded-full transition-colors cursor-pointer"
+              >
+                Close &amp; Return
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Newsletter Subscription Thank-You Modal -->
+        <div id="newsletter-thanks-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+          <!-- Backdrop Click Dismissal -->
+          <div id="newsletter-thanks-overlay" class="absolute inset-0"></div>
+          
+          <!-- Crimson & Gold Pop-Up Card -->
+          <div class="relative w-full max-w-md mx-4 bg-[#A81C24] border-2 border-[#C69320] rounded-2xl p-7 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 z-10 text-center">
+            <!-- Close Button -->
+            <button 
+              type="button" 
+              id="close-newsletter-thanks-btn" 
+              class="absolute top-4 right-4 text-[#E8C97A]/70 hover:text-[#E8C97A] text-lg font-bold transition-colors cursor-pointer"
+              aria-label="Close confirmation"
+            >
+              ✕
+            </button>
+
+            <!-- Decorative Crest -->
+            <div class="w-11 h-11 rounded-full bg-[#FBF7F0] text-[#A81C24] border-2 border-[#C69320] flex items-center justify-center mx-auto font-serif font-bold text-lg mb-4 shadow-md">
+              ✦
+            </div>
+
+            <!-- Dynamic Greeting + Two-Line Message -->
+            <p class="font-serif text-base sm:text-lg text-[#E8C97A] font-medium break-all">
+              Dear <span id="subscribed-user-email" class="underline decoration-[#C69320]/70 underline-offset-4"></span>,
+            </p>
+
+            <h4 class="font-serif text-2xl sm:text-[1.65rem] font-bold text-[#FBF7F0] mt-2 leading-snug">
+              Thank You For Joining The Community!
+            </h4>
+
+            <p class="text-xs sm:text-sm text-[#E8C97A]/90 mt-2 font-normal tracking-wide">
+              We will make sure you never want to leave.
+            </p>
+
+            <!-- Action Button -->
+            <div class="mt-6 pt-4 border-t border-[#C69320]/35">
+              <button 
+                type="button" 
+                id="newsletter-thanks-ok-btn" 
+                class="px-7 py-2.5 bg-[#FBF7F0] text-[#A81C24] hover:bg-[#E8C97A] hover:text-[#1E1412] text-xs font-bold uppercase tracking-wider rounded-full transition-colors cursor-pointer shadow-sm"
+              >
+                Wonderful
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="border-t border-[#FBF7F0]/10 py-6 text-center text-xs text-[#FBF7F0]/50">
+      © 2026 Mitti & Mist Café. Fictional Brand Showcase for Academic Assignment.
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: TABLE RESERVATION ==================== -->
+  <div id="reservation-modal" class="modal-backdrop">
+    <div id="modal-overlay" class="absolute inset-0"></div>
+    <div class="modal-box relative shadow-2xl">
+      <button id="close-modal-btn" class="absolute top-5 right-5 text-[#1E1412]/60 hover:text-[#A81C24] font-bold text-lg cursor-pointer">✕</button>
+      <span class="text-xs font-bold uppercase tracking-widest text-[#A81C24]">Table Inquiry</span>
+      <h3 class="font-serif text-3xl font-bold text-[#1E1412] mt-1">Reserve a Quiet Corner</h3>
+      <p class="text-xs text-[#1E1412]/70 mt-1 mb-5">Hold a table for study, work, or afternoon tea.</p>
+      
+      <form id="res-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Name</label>
+          <input type="text" required placeholder="e.g., Sounak" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#C69320]/60 text-sm focus:outline-none focus:border-[#A81C24]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Guests</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#C69320]/60 text-sm focus:outline-none focus:border-[#A81C24]">
+              <option>1 Person (Study)</option>
+              <option selected>2 Guests</option>
+              <option>4 Guests</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Time Slot</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#C69320]/60 text-sm focus:outline-none focus:border-[#A81C24]">
+              <option>10:30 AM</option>
+              <option>4:30 PM</option>
+              <option>6:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full btn-crimson-shimmer font-semibold py-3 rounded-full mt-2 cursor-pointer">
+          Request Table Hold
+        </button>
+      </form>
+
+      <div id="res-success" class="hidden text-center py-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-[#A81C24] text-white border-2 border-[#C69320] flex items-center justify-center mx-auto text-xl">✓</div>
+        <h4 class="font-serif text-2xl font-bold text-[#1E1412]">Table Request Noted!</h4>
+        <p class="text-sm text-[#1E1412]/75">We look forward to welcoming you to Mitti & Mist.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Interactive Script -->
+  <script src="script.js"></script>
+</body>
+</html>

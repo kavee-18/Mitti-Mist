@@ -1,0 +1,152 @@
+/* ==================== VISIT PAGE SPECIFIC STYLES ==================== */
+
+/* Confined Beep / Pulse Ring Inside Header Capsule */
+.visit-capsule {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes visitCapsuleBeep {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.visit-beep-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--crimson);
+  animation: visitCapsuleBeep 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Interactive Architectural Floorplan Map Tiles */
+.floorplan-blueprint {
+  background-color: #1E1412;
+  background-image: radial-gradient(rgba(198, 147, 32, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 2px solid var(--gold);
+  border-radius: 1.5rem;
+}
+
+.blueprint-spot {
+  border: 1.5px solid rgba(198, 147, 32, 0.55);
+  background-color: rgba(251, 247, 240, 0.06);
+  color: var(--cream);
+  border-radius: 1rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.blueprint-spot:hover {
+  border-color: var(--gold-light);
+  background-color: rgba(198, 147, 32, 0.16);
+}
+
+.blueprint-spot.selected-spot {
+  background-color: var(--crimson);
+  border-color: var(--gold-light);
+  box-shadow: 0 10px 24px -6px rgba(168, 28, 36, 0.65);
+}
+
+/* Golden Strikethrough for Pre-Ordered Tray Items */
+.gold-strike-price {
+  text-decoration: line-through;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  color: rgba(30, 20, 18, 0.55);
+}
+
+/* Wayfinding Landmark Cards */
+.landmark-card {
+  background-color: var(--cream-card);
+  border: 1.5px solid rgba(198, 147, 32, 0.45);
+  border-radius: 1.25rem;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landmark-card:hover {
+  border-color: var(--crimson);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -10px rgba(168, 28, 36, 0.14);
+}
+
+/* Thank You Booking Confirmation Pop-Up Modal */
+.thankyou-modal-box {
+  background-color: var(--cream);
+  border: 2.5px solid var(--gold);
+  border-radius: 1.75rem;
+  padding: 1.75rem 2rem;
+  width: 94%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 28px 60px -12px rgba(30, 20, 18, 0.55);
+}
+/* ==================== TRAY QUANTITY PILLS & POP-UP ROWS ==================== */
+.qty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: #FFFDF9;
+  border: 1px solid rgba(198, 147, 32, 0.75);
+  border-radius: 9999px;
+  padding: 0.15rem 0.5rem;
+}
+
+.qty-pill-btn {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #A81C24;
+  background-color: #FBECEF;
+  border: 1px solid rgba(198, 147, 32, 0.45);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.qty-pill-btn:hover {
+  background-color: #A81C24;
+  color: #FBF7F0;
+}
+
+.gold-strike-price {
+  text-decoration: line-through;
+  text-decoration-color: #C69320;
+  text-decoration-thickness: 1.5px;
+  color: rgba(30, 20, 18, 0.48);
+}
+
+.pairing-option-row {
+  background-color: #FFFDF9;
+  border: 1px solid rgba(198, 147, 32, 0.5);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pairing-option-row:hover,
+.pairing-option-row.selected {
+  border-color: #A81C24;
+  background-color: #FBECEF;
+}
+
+.combo-remove-inner-card {
+  background-color: #FBF7F0;
+  border: 1px solid rgba(198, 147, 32, 0.55);
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.85rem;
+}

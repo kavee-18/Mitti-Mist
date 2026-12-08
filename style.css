@@ -1,0 +1,588 @@
+/* ==================== 1. REFINED COLOR VARIABLES ==================== */
+:root {
+  --cream: #FBF7F0;
+  --cream-dark: #F2ECE1;
+  --cream-card: #FFFDF9;
+  --crimson: #A81C24;
+  --crimson-bright: #C8232E;
+  --crimson-soft: #FBECEF;
+  --gold: #C69320;
+  --gold-dark: #9B6F10;
+  --gold-light: #E8C97A;
+  --cocoa: #1E1412;
+  --cocoa-muted: rgba(30, 20, 18, 0.74);
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--cocoa);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--crimson);
+  color: #ffffff;
+}
+
+.font-serif {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+}
+
+/* ==================== 2. TOP SCROLL PROGRESS BAR ==================== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson-bright));
+  z-index: 60;
+  transition: width 0.1s ease-out;
+}
+
+/* ==================== 3. NAVIGATION & GOLD LINKS ==================== */
+.navbar-glass {
+  background-color: rgba(251, 247, 240, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(198, 147, 32, 0.45);
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar-glass.scrolled {
+  box-shadow: 0 10px 30px -10px rgba(30, 20, 18, 0.1);
+}
+
+.nav-gold-link {
+  position: relative;
+  color: var(--gold-dark);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.nav-gold-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-gold-link:hover,
+.nav-gold-link.active {
+  color: var(--crimson);
+}
+
+.nav-gold-link:hover::after,
+.nav-gold-link.active::after {
+  width: 100%;
+}
+
+/* ==================== 4. SHIMMER BUTTONS ==================== */
+.btn-crimson-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 20px -6px rgba(168, 28, 36, 0.45);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.btn-crimson-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+
+.btn-crimson-shimmer:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 26px -6px rgba(168, 28, 36, 0.55);
+}
+
+.btn-crimson-shimmer:hover::before {
+  left: 140%;
+}
+
+.btn-gold-outline {
+  background-color: var(--cream-card);
+  color: var(--cocoa);
+  border: 1.5px solid var(--gold);
+  transition: all 0.25s ease;
+}
+
+.btn-gold-outline:hover {
+  background-color: var(--cream-dark);
+  border-color: var(--crimson);
+  color: var(--crimson);
+  transform: translateY(-2px);
+}
+
+/* ==================== 5. GRAND PENDULUM CLOCK HERO CENTERPIECE ==================== */
+.clock-case-arch {
+  background: linear-gradient(180deg, var(--cocoa) 0%, #2C1D1A 100%);
+  border: 3px solid var(--gold);
+  border-radius: 160px 160px 28px 28px;
+  box-shadow: 0 24px 50px -15px rgba(30, 20, 18, 0.35), inset 0 0 0 4px rgba(198, 147, 32, 0.2);
+}
+
+.clock-dial {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--cream) 72%, var(--cream-dark) 100%);
+  border: 5px solid var(--gold);
+  box-shadow: inset 0 4px 14px rgba(30, 20, 18, 0.14), 0 8px 20px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clock-dial:hover {
+  transform: scale(1.03);
+}
+
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hand-hour {
+  width: 5px;
+  height: 52px;
+  margin-left: -2.5px;
+  background-color: var(--cocoa);
+  z-index: 15;
+}
+
+.hand-minute {
+  width: 3.5px;
+  height: 74px;
+  margin-left: -1.75px;
+  background-color: var(--crimson);
+  z-index: 16;
+}
+
+.hand-second {
+  width: 1.5px;
+  height: 82px;
+  margin-left: -0.75px;
+  background-color: var(--gold-dark);
+  z-index: 17;
+}
+
+/* Red Center Circle with Gold "&" Matching Brand Logo */
+.clock-ampersand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--crimson-bright) 0%, var(--crimson) 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(30, 20, 18, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.pendulum-chamber {
+  position: relative;
+  height: 172px;
+  width: 196px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 30%, #2A1B18 0%, #140D0C 100%);
+  border: 2px solid rgba(198, 147, 32, 0.6);
+  border-radius: 14px 14px 22px 22px;
+  overflow: hidden;
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes pendulumSwing {
+  0% { transform: rotate(-19deg); }
+  50% { transform: rotate(19deg); }
+  100% { transform: rotate(-19deg); }
+}
+
+.pendulum-arm {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 4px;
+  height: 118px;
+  margin-left: -2px;
+  background: linear-gradient(180deg, var(--gold-dark), var(--gold-light), var(--gold));
+  transform-origin: top center;
+  animation: pendulumSwing 2.2s ease-in-out infinite;
+}
+
+.pendulum-bob {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFDF9 0%, var(--gold-light) 35%, var(--gold) 85%, var(--gold-dark) 100%);
+  border: 3px solid #FFFDF9;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 0 0 2px var(--crimson);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.pendulum-bob:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+/* ==================== 6. HERO ARCH, 3D TILT & ROTATING SEAL ==================== */
+.hero-arch {
+  border-radius: 240px 240px 20px 20px;
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+}
+
+.arch-gold-offset {
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 14px);
+  border-radius: 240px 240px 20px 20px;
+  border: 2px solid var(--gold);
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.hero-arch-wrapper:hover .arch-gold-offset {
+  transform: translate(18px, 18px);
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rotating-seal {
+  animation: spinSlow 22s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-badge {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* ==================== 7. INFINITE MARQUEE TICKER ==================== */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==================== 8. SCROLL REVEAL ANIMATIONS ==================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ==================== 9. SHARED CARDS & PILLARS ==================== */
+.pillar-card,
+.editorial-card {
+  background-color: var(--cream-card);
+  border: 1px solid rgba(198, 147, 32, 0.45);
+  border-radius: 1.25rem;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillar-card {
+  padding: 2rem;
+}
+
+.pillar-card:hover,
+.editorial-card:hover {
+  border-color: var(--crimson);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px -12px rgba(168, 28, 36, 0.14);
+}
+
+.pillar-card:hover .pillar-icon {
+  background-color: var(--crimson);
+  color: #ffffff;
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.pillar-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.9rem;
+  background-color: var(--crimson-soft);
+  border: 1px solid var(--gold);
+  color: var(--crimson);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: all 0.35s ease;
+}
+
+/* ==================== 10. EDITORIAL TASTING SHOWCASE & CAROUSEL ==================== */
+.showcase-row {
+  position: relative;
+  border-bottom: 1px solid rgba(198, 147, 32, 0.35);
+  padding: 1.25rem 1.25rem;
+  border-radius: 1rem;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.showcase-row:hover {
+  background-color: rgba(242, 236, 225, 0.55);
+  padding-left: 1.65rem;
+}
+
+.showcase-row.active {
+  background-color: var(--cream-card);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 12px 28px -10px rgba(168, 28, 36, 0.16);
+  padding-left: 1.65rem;
+}
+
+.showcase-row.active .row-num {
+  background-color: var(--crimson);
+  color: #ffffff;
+  border-color: var(--gold);
+}
+
+.showcase-row.active .row-title {
+  color: var(--crimson);
+}
+
+.row-num {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(198, 147, 32, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.carousel-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background-color: var(--cream-card);
+  border: 1.5px solid var(--gold);
+  color: var(--cocoa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--crimson);
+  color: #ffffff;
+  border-color: var(--gold);
+  transform: scale(1.06);
+}
+
+.spotlight-fade {
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-fade.switching {
+  opacity: 0.25;
+  transform: scale(0.98);
+}
+
+/* Filter & Mood Buttons */
+.mood-btn,
+.filter-pill {
+  border: 1.5px solid rgba(198, 147, 32, 0.5);
+  background-color: var(--cream-card);
+  transition: all 0.3s ease;
+}
+
+.mood-btn:hover,
+.filter-pill:hover {
+  border-color: var(--crimson);
+  transform: translateY(-2px);
+}
+
+.mood-btn.active,
+.filter-pill.active {
+  background-color: var(--crimson);
+  color: #ffffff;
+  border-color: var(--gold);
+  box-shadow: 0 10px 22px -6px rgba(168, 28, 36, 0.4);
+}
+
+/* Modal Transitions */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(30, 20, 18, 0.65);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.open {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-box {
+  background-color: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 1.5rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 2rem;
+  transform: scale(0.94);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.open .modal-box {
+  transform: scale(1);
+}
+
+/* ==================== 11. RESPONSIVE MEDIA QUERIES ==================== */
+@media (max-width: 640px) {
+  .clock-dial {
+    width: 185px;
+    height: 185px;
+  }
+
+  .hand-hour { height: 44px; }
+  .hand-minute { height: 64px; }
+  .hand-second { height: 72px; }
+
+  .pendulum-chamber {
+    width: 176px;
+    height: 158px;
+  }
+
+  .arch-gold-offset {
+    transform: translate(8px, 8px);
+  }
+}
+
+/* ==================== HOME CAPSULE BEEPING 'M' LOGO ==================== */
+.home-capsule {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes homeCapsuleBeep {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.home-beep-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--crimson);
+  animation: homeCapsuleBeep 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* ==================== SUBTLE ARCHITECTURAL GEOMETRIC OUTLINES ==================== */
+.geo-backdrop-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 147, 32, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 147, 32, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.geo-circle-thin {
+  border: 1px solid rgba(198, 147, 32, 0.28);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.geo-circle-dashed {
+  border: 1px dashed rgba(168, 28, 36, 0.22);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.geo-diamond-thin {
+  border: 1px solid rgba(198, 147, 32, 0.28);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.geo-hairline-v {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(198, 147, 32, 0.38), transparent);
+  pointer-events: none;
+}
+/* ==================== MOOD CURATOR GOLDEN STRIKETHROUGH ==================== */
+.gold-strike-price {
+  text-decoration: line-through;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  color: rgba(30, 20, 18, 0.5);
+}
